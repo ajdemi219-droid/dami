@@ -1,23 +1,30 @@
 print(1,2,3,4,5,6,7)
 
-# class BankCard:
-#     def __init__(self, balance, pin):
-#         self.__balance = balance
-#         self.__pin = pin
-#         @property
-#         def get_balance(self, entered_pin):
-#             if entered_pin == self.__pin:
-#                 return self.__balance
-#             else:
-#                 print('PIN-код туура эмес!')
-#                 return None
+import random
+upai1 = 0
+upai2 = 0
+while max(upai1, upai2) < 20:
+    san1 = random.randint(1, 6)
+    san2 = random.randint(1, 6)
+    print("1-ойунчу саны: ", san1)
+    print("2-ойунчу саны: ", san2)
 
-#         @balance.setter
-#         def set_balance(self, new_balance):
-#             if self.__balance < new_balance:
-#                 print('Баланс терс сан боло албайт!')
-#             else:
-#                 print('Баланс жаныланды!')
+    if san1 > san2:
+        upai1 += 1
+        print("1-ойунчу утту!")
+    elif san2 > san1:
+        upai2 += 1
+        print("2-ойунчу утту!")
+    else:
+        print("Тең ойнотушту!")
 
-# bankCard = BankCard(50000, 1234)
-# print(f'Баланс {bankCard.__balance}: ПИН код {bankCard.__pin}')
+    print("жалпы упайлар: 1-ойунчу: ", upai1, " 2-ойунчу: ", upai2)
+    print("-----------------------------")
+
+    if upai1 >= 3:
+        print("1-ойунчу утту!")
+        break
+    elif upai2 >= 3:
+        print("2-ойунчу утту!")
+        break
+
